@@ -19,6 +19,9 @@ Getting a perfume catalog ready for a new online store: from the shop system's r
 | Products in the System sheet | 1,280 | 24 |
 | Product rows in the 3 website sheets | 1,614 | 24 |
 | Store products checked for hero and box images | 1,629 | 24 |
+| Products with image problems found | 1,077 | 17 |
+| Image problems fixed so far | 998 | 6 |
+| Products correct from the start | 552 | 7 |
 | Fragrance notes in the approved list | 936 | 18 |
 | Sources in the barcode vote | 4 | 4 |
 
