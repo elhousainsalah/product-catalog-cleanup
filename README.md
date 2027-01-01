@@ -31,7 +31,7 @@ Getting a perfume catalog ready for a new online store: from the shop system's r
 |---|---|
 | **Role** | Led the product data work for the new online store: cleaning, matching, verifying and the image audit. The website itself was built by another team |
 | **Client** | A perfume retail business launching its e-commerce website |
-| **Timeline** | November 2026 to January 2027 |
+| **Timeline** | Product data closed in November 2026 (the date is when the last task was done), followed by the live store image audit |
 | **Inputs combined** | The shop system export, three website sheets, the client reference sheets and the live store admin |
 | **Rules** | A written rules book with 11 sections (files, names, brands, barcodes and sizes, prices, descriptions, colours, matching and statistics), written before the work started and followed for every product |
 | **Verification** | Barcodes settled by a 4-source vote, then checked on trusted barcode sites. Names, notes, gender and season confirmed on Fragrantica and other trusted fragrance sources |
