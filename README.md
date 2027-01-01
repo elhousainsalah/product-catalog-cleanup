@@ -11,6 +11,19 @@ Getting a perfume catalog ready for a new online store: from the shop system's r
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
+### Real project vs this demo
+
+| | Real project | This demo |
+|---|---|---|
+| Products in the business | 3K+ | 24 perfumes from 5 fictional brands |
+| Products in the System sheet | 1,280 | 24 |
+| Product rows in the 3 website sheets | 1,614 | 24 |
+| Store products checked for hero and box images | 1,629 | 24 |
+| Fragrance notes in the approved list | 936 | 18 |
+| Sources in the barcode vote | 4 | 4 |
+
+<sub>Real figures are counts only, from the client's sheets and my CV. No prices, products or names are shared.</sub>
+
 ## Contents
 
 [Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
