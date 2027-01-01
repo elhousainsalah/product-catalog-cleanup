@@ -6,102 +6,185 @@
 
 **Google Sheets | 2026 | Freelance, for an online store launch**
 
-Getting a product catalog ready for a new online store: cleaning the data, settling barcode conflicts between source files, and checking that every product has the right images.
+Getting a perfume catalog ready for a new online store: from the shop system's raw export to a website upload sheet, with barcode checks, fragrance notes, alternatives and an image audit.
 
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
 ## Contents
 
-[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
 
 ## The problem it solved
 
-- Product data came from several files typed by different people: mixed case, extra spaces, sizes written many ways, prices mixed with text.
-- The same product could appear twice, and barcodes did not agree between files.
-- Many products on the store had missing or broken images.
+- The shop system's export was messy: names in mixed case, prices typed as text, duplicated item codes.
+- Product data had to be matched across three website sheets and the System sheet, and barcodes did not always agree.
+- Notes, gender and season had to follow one approved list, and many products had missing or broken images.
 
 ## Before and after
 
 | Before | After |
 |---|---|
-| Names, sizes and prices typed many different ways. | One standard for every field, ready to upload. |
-| Duplicates and barcodes that disagree between files. | Barcode conflicts settled by a 3-of-4 rule. |
-| Missing and broken product images. | Image problems counted and tracked until fixed. |
+| Raw export with text prices and duplicates. | One System sheet with every correction marked and kept. |
+| Website sheets filled in different ways. | Notes, gender and season picked from coloured dropdowns fed by one list. |
+| Barcodes that disagree between sources. | A 3-of-4 vote confirms the barcode or sends it to an external search. |
+| Missing and broken images. | Every image tracked until it is live, with totals that update by themselves. |
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    S0["Raw_Data"] --> H["Clean_Catalog + Barcode_Voting + Image_Audit"]
-    S1["Brand_Codes + Rules"] --> H["Clean_Catalog + Barcode_Voting + Image_Audit"]
-    S2["4 source files"] --> H["Clean_Catalog + Barcode_Voting + Image_Audit"]
-    S3["Store admin + live site"] --> H["Clean_Catalog + Barcode_Voting + Image_Audit"]
-    H --> Z["Image_Stats"]
+    A["1 Shop system export"] --> B["2 System"]
+    N["3 Notes list"] --> W["4-6 Website sheets"]
+    B --> W
+    W --> V["7 Barcode voting"]
+    W --> L["8 Alternatives"]
+    V --> U["9 Website upload"]
+    L --> U
+    U --> I["10 Image audit"]
+    I --> S["11 Image stats"]
     classDef hub fill:#0B2545,color:#fff,stroke:#13807A
-    class H,Z hub
+    class B,U,S hub
 ```
 
-| Tab / File | What it holds |
+| Tab | What it holds |
 |---|---|
-| Clean_Catalog | The cleaned, website-ready catalog |
-| Raw_Data | The data as it came in |
-| Brand_Codes | Brand codes used to build SKUs |
-| Rules | The standard for every field |
-| Barcode_Voting | Each product's barcode from four sources and the agreed value |
-| Image_Audit | Hero and box image status per product |
-| Image_Stats | Totals: OK, fixed, and what is left by type |
+| 1_Shop_System_Export | The raw export from the shop system |
+| 2_System | The master product list with corrections marked in yellow |
+| 3_Notes_List | The approved fragrance notes that feed every notes dropdown |
+| 4_Website1, 5_Website2, 6_Website3 | Product data prepared for the website, matched against the System sheet |
+| 7_Barcode_Voting | Each barcode from four sources and the agreed value |
+| 8_Alternatives | Original products (OG) linked to their alternatives (DUPE) |
+| 9_Website_Upload | The final sheet in the layout the website import needs |
+| 10_Image_Audit | Hero and box image status per product |
+| 11_Image_Stats | Totals: OK, fixed, and what is left by type |
 
-## Preview
+## Walkthrough: every tab in order
 
-**Clean catalog: names, sizes, prices, SKUs, image names and duplicate check**
+The same order the work is done in. All data is made up.
 
-<img src="assets/clean-catalog.png" alt="Clean catalog: names, sizes, prices, SKUs, image names and duplicate check" width="100%">
+**1. Shop system export**
 
-**Barcode voting across four sources**
+The raw export from the shop's point-of-sale system: names in mixed case, prices typed as text ("EGP 1,400"), and a duplicated item code.
 
-<img src="assets/barcode-voting.png" alt="Barcode voting across four sources" width="100%">
+<img src="assets/walkthrough/01-shop-system-export.png" alt="1. Shop system export" width="100%">
 
-**Image audit totals**
+**2. System sheet**
 
-<img src="assets/image-stats.png" alt="Image audit totals" width="100%">
+The master product list. Yellow cells are corrections (GSN, name, brand) with the corrected value kept beside the original. Checkboxes show which website sheet each product was matched in.
+
+<img src="assets/walkthrough/02-system.png" alt="2. System sheet" width="100%">
+
+**3. Notes list**
+
+The approved list of fragrance notes and their family. Every notes dropdown in the website sheets reads from this list, so spelling stays the same everywhere.
+
+<img src="assets/walkthrough/03-notes-list.png" alt="3. Notes list" width="100%">
+
+**4. Website sheet 1**
+
+Product data prepared for the website: description, top, middle and base notes, gender and season as coloured dropdown chips.
+
+<img src="assets/walkthrough/04-website1.png" alt="4. Website sheet 1" width="100%">
+
+**Gender dropdown**
+
+One colour per value: Male, Female, Unisex.
+
+<img src="assets/walkthrough/04b-website1-gender-dropdown.png" alt="Gender dropdown" width="100%">
+
+**Notes dropdown (multi-select)**
+
+Several notes can be picked per product, all from the Notes list.
+
+<img src="assets/walkthrough/04c-website1-notes-dropdown.png" alt="Notes dropdown (multi-select)" width="100%">
+
+**5. Website sheet 2**
+
+The second batch, same layout, so all three sheets can be matched against the System sheet.
+
+<img src="assets/walkthrough/05-website2.png" alt="5. Website sheet 2" width="100%">
+
+**6. Website sheet 3**
+
+The third batch. Yellow cells mark values that were corrected after checking.
+
+<img src="assets/walkthrough/06-website3.png" alt="6. Website sheet 3" width="100%">
+
+**7. Barcode voting**
+
+Each product's barcode from four sources. If three of four agree, it is confirmed; otherwise it goes to an external search.
+
+<img src="assets/walkthrough/07-barcode-voting.png" alt="7. Barcode voting" width="100%">
+
+**8. Alternatives**
+
+Original products (OG) linked to their alternatives (DUPE), with the shared notes that make them an alternative.
+
+<img src="assets/walkthrough/08-alternatives.png" alt="8. Alternatives" width="100%">
+
+**9. Website upload sheet**
+
+The final sheet in the exact layout the website import needs: SKU, GSN, hero image name, size, price, brand, quantity, gender, notes, season, OG or DUPE, and alternatives.
+
+<img src="assets/walkthrough/09-website-upload.png" alt="9. Website upload sheet" width="100%">
+
+**10. Image audit**
+
+Hero and box image status per product, checked in the store admin and again on the live site. Done is ticked when the fix is live.
+
+<img src="assets/walkthrough/10-image-audit.png" alt="10. Image audit" width="100%">
+
+**Image status dropdown**
+
+OK, Missing, Broken Link, Wrong Size, each in its own colour.
+
+<img src="assets/walkthrough/10b-image-audit-dropdown.png" alt="Image status dropdown" width="100%">
+
+**11. Image statistics**
+
+Totals that update by themselves: products, OK from the start, fixed, OK now, still with a problem, and what is left split by hero only, box only, or both.
+
+<img src="assets/walkthrough/11-image-stats.png" alt="11. Image statistics" width="100%">
 
 ## How I built it
 
 | Step | What I did | Tools |
 |:---:|---|---|
-| **1** | Wrote one standard for each field (name, brand, size, price, SKU, image name) in a Rules tab | Google Sheets |
-| **2** | Cleaned names and brands without renaming the product itself | TRIM, PROPER, SUBSTITUTE |
-| **3** | Put every size in one format and turned prices into numbers | SUBSTITUTE, VALUE |
-| **4** | Built a consistent SKU and image file name for each product | VLOOKUP, TEXT, LOWER |
-| **5** | Flagged duplicates for a person to decide instead of deleting them | COUNTIFS |
-| **6** | Compared each barcode across four source files: 3 of 4 agreeing is accepted, the rest go to external search | COUNTIF, barcode lookup sites |
-| **7** | Completed notes, season and gender from trusted fragrance sources and checked them against the description | Fragrantica and other trusted sources, Google Sheets AI functions |
-| **8** | Checked every product's hero and box image in the store admin and again on the live site as a customer | Store admin dashboard, Chrome |
-| **9** | Tracked each image as OK, Missing, Broken Link or Wrong Size and counted what was fixed and what is left | Dropdowns, COUNTIFS |
+| **1** | Pulled the raw export from the shop system and kept it untouched as the starting point | Shop system export, Google Sheets |
+| **2** | Built the System sheet: cleaned names, brands and prices, marked every correction in yellow and kept the original beside it | TRIM, PROPER, SUBSTITUTE, VALUE |
+| **3** | Flagged duplicates for a person to decide, and said where each one is duplicated (System sheet or website sheets) | COUNTIF, COUNTIFS |
+| **4** | Made one approved notes list and fed every notes dropdown from it, so spelling is the same everywhere | Data validation (multi-select chips) |
+| **5** | Filled the website sheets with description, notes, gender and season, then matched each product with the System sheet | Checkboxes, coloured dropdowns |
+| **6** | Settled barcodes with a 3-of-4 vote across sources; the rest went to an external search | COUNTIF, barcode lookup sites |
+| **7** | Completed notes, season and gender from trusted fragrance sources and checked them against the description | Fragrantica and other trusted sources |
+| **8** | Linked original products to their alternatives by shared notes | Google Sheets |
+| **9** | Built the website upload sheet in the exact layout the import needs | Google Sheets |
+| **10** | Checked every hero and box image in the store admin and again on the live site as a customer, and tracked each one until it was fixed | Store admin dashboard, Chrome, COUNTIFS |
 
 ## Outcome
 
-- A clean catalog ready to upload, with one standard for every field.
-- Barcode conflicts settled by a clear rule, not by guessing.
-- Image problems measured and tracked until they are fixed.
+- One clean System sheet, with every change visible and the original kept.
+- A website upload sheet ready to import, with notes, gender and season from one approved list.
+- Barcode conflicts settled by a clear rule, and image problems counted until they were fixed.
 
 ## Key formulas
 
 ```
-Name            =PROPER(TRIM(Raw_Data!B2))
-Size            =VALUE(SUBSTITUTE(SUBSTITUTE(UPPER(Raw_Data!D2),"ML","")," ",""))&" ml"
-Duplicate       =IF(COUNTIFS($A$2:$A$100,A2,$B$2:$B$100,B2,$C$2:$C$100,C2)>1,"Duplicate","Unique")
-Agreed barcode  =IF(COUNTIF(B2:E2,B2)>=3,B2,IF(COUNTIF(B2:E2,C2)>=3,C2,""))
+Agreed barcode     =IF(COUNTIF(B2:E2,B2)>=3,B2,IF(COUNTIF(B2:E2,C2)>=3,C2,""))
+Vote result        =IF(F2<>"","Confirmed by vote","External search needed")
+OK from the start  =COUNTIFS(Image_Audit!C2:C500,"OK",Image_Audit!D2:D500,"OK")
+Fixed              =COUNTIF(Image_Audit!E2:E500,TRUE)
+Left: hero only    =COUNTIFS(Image_Audit!C2:C500,"<>OK",Image_Audit!D2:D500,"OK",Image_Audit!E2:E500,FALSE)
 ```
 
 ## Tools used
 
-`Google Sheets` · `Google Sheets AI functions` · `Text formulas` · `COUNTIF / COUNTIFS` · `Data validation` · `Fragrantica and trusted fragrance sources` · `Barcode lookup sites` · `Store admin dashboard`
+`Google Sheets` · `Data validation (coloured and multi-select dropdowns)` · `Checkboxes` · `Text formulas` · `COUNTIF / COUNTIFS` · `Fragrantica and trusted fragrance sources` · `Barcode lookup sites` · `Store admin dashboard`
 
 ## Try the sample
 
-Download [`sample/product_catalog_sample.xlsx`](sample/product_catalog_sample.xlsx): 31 raw product rows, 20 products matched across four sources, and an image audit of 40 products.
+Download [`sample/product_catalog_sample.xlsx`](sample/product_catalog_sample.xlsx): 11 tabs in the order the work is done, 24 made-up perfumes from five fictional brands.
 
 ## Skill this project added
 
