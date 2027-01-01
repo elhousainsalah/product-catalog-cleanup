@@ -1,53 +1,66 @@
-# E-commerce Product Data & Image Audit
+# E-commerce Product Data Cleanup, Barcode Matching & Image Audit
 
 **Google Sheets | 2026 | Freelance, for an online store launch**
 
-> This repository is a demo rebuilt with made-up sample data. It shows the design and logic of the real project; no client or employer data is included.
+Getting a product catalog ready for a new online store: cleaning the data, settling barcode conflicts between source files, and checking that every product has the right images.
 
-## The problem
-A new online store needed a clean, complete product list. The data came from several files typed by different people: mixed case, extra spaces, sizes written five ways, prices mixed with text, the same product entered twice, and barcodes that did not agree between files. Many products on the store also had missing or broken images.
+> **Note:** This is a demo rebuilt with made-up data. It shows how the real system was designed and built; no client or employer data is included.
 
-## What the work covers
-**1. Cleaning and standardizing the data**
-- Standardizes **product names and brands** (trim spaces, one case style) without renaming the product itself.
-- Puts every **size** in one format, for example `100 ml`, and turns **prices** into clean numbers.
-- Builds a consistent **SKU** and an **image file name** for each product.
-- Flags **duplicates** instead of deleting them, so a person can decide.
+## The problem it solved
 
-**2. Matching products across sources**
-- Compares the same product in **four source files**. A barcode that appears in at least three of the four is accepted; anything else goes to external search on trusted sources.
-- Product details (notes, season, gender) are completed from trusted fragrance sources and checked against the product description.
+- Product data came from several files typed by different people: mixed case, extra spaces, sizes written many ways, prices mixed with text.
+- The same product could appear twice, and barcodes did not agree between files.
+- Many products on the store had missing or broken images.
 
-**3. Image audit**
-- Every product needs two images, in order: a **hero image** and a **box image**, each at the store's required size.
-- Each product is checked in the store admin and again on the live site as a customer would see it, and marked **OK, Missing, Broken Link or Wrong Size**.
-- A stats tab shows the totals: OK from the start, fixed, still open, and what is left split by hero only, box only or both.
+## What's inside
 
-## Sheet structure
-| Tab | Purpose |
+| Tab / File | What it holds |
 |---|---|
-| Clean_Catalog | Cleaned, website-ready catalog |
-| Raw_Data | Data as it came in |
-| Brand_Codes | Brand code list used in SKUs |
-| Rules | The standard for each field |
-| Barcode_Voting | Barcode from four sources and the agreed value |
+| Clean_Catalog | The cleaned, website-ready catalog |
+| Raw_Data | The data as it came in |
+| Brand_Codes | Brand codes used to build SKUs |
+| Rules | The standard for every field |
+| Barcode_Voting | Each product's barcode from four sources and the agreed value |
 | Image_Audit | Hero and box image status per product |
-| Image_Stats | Image audit totals |
+| Image_Stats | Totals: OK, fixed, and what is left by type |
+
+## How I built it
+
+| Step | What I did | Tools |
+|---|---|---|
+| 1 | Wrote one standard for each field (name, brand, size, price, SKU, image name) in a Rules tab | Google Sheets |
+| 2 | Cleaned names and brands without renaming the product itself | TRIM, PROPER, SUBSTITUTE |
+| 3 | Put every size in one format and turned prices into numbers | SUBSTITUTE, VALUE |
+| 4 | Built a consistent SKU and image file name for each product | VLOOKUP, TEXT, LOWER |
+| 5 | Flagged duplicates for a person to decide instead of deleting them | COUNTIFS |
+| 6 | Compared each barcode across four source files: 3 of 4 agreeing is accepted, the rest go to external search | COUNTIF, barcode lookup sites |
+| 7 | Completed notes, season and gender from trusted fragrance sources and checked them against the description | Fragrantica and other trusted sources, Google Sheets AI functions |
+| 8 | Checked every product's hero and box image in the store admin and again on the live site as a customer | Store admin dashboard, Chrome |
+| 9 | Tracked each image as OK, Missing, Broken Link or Wrong Size and counted what was fixed and what is left | Dropdowns, COUNTIFS |
+
+## Result
+
+- A clean catalog ready to upload, with one standard for every field.
+- Barcode conflicts settled by a clear rule, not by guessing.
+- Image problems measured and tracked until they are fixed.
 
 ## Key formulas
+
 ```
 Name            =PROPER(TRIM(Raw_Data!B2))
 Size            =VALUE(SUBSTITUTE(SUBSTITUTE(UPPER(Raw_Data!D2),"ML","")," ",""))&" ml"
-Price           =VALUE(TRIM(SUBSTITUTE(SUBSTITUTE(UPPER(Raw_Data!E2),"EGP",""),",","")))
-SKU             =VLOOKUP(B2,Brand_Codes!$A:$B,2,FALSE)&"-"&TEXT(Raw_Data!A2,"0000")&"-"&SUBSTITUTE(C2," ml","")
 Duplicate       =IF(COUNTIFS($A$2:$A$100,A2,$B$2:$B$100,B2,$C$2:$C$100,C2)>1,"Duplicate","Unique")
 Agreed barcode  =IF(COUNTIF(B2:E2,B2)>=3,B2,IF(COUNTIF(B2:E2,C2)>=3,C2,""))
-Hero-only open  =COUNTIFS(Image_Audit!C2:C500,"<>OK",Image_Audit!D2:D500,"OK",Image_Audit!E2:E500,"<>Yes",Image_Audit!A2:A500,"<>")
 ```
-In the live project, **Google Sheets AI functions** helped standardize free-text fields at scale, and every result was checked against the rules before use.
 
-## Sample file
-[`sample/product_catalog_sample.xlsx`](sample/product_catalog_sample.xlsx): 31 raw product rows, 20 products matched across four sources, and an image audit of 40 products.
+## Tools used
+
+Google Sheets, Google Sheets AI functions, Text formulas, COUNTIF / COUNTIFS, Data validation, Fragrantica and trusted fragrance sources, Barcode lookup sites, Store admin dashboard, AI assistant (Claude)
+
+## Try the sample
+
+Download [`sample/product_catalog_sample.xlsx`](sample/product_catalog_sample.xlsx): 31 raw product rows, 20 products matched across four sources, and an image audit of 40 products.
 
 ## Skill this project added
-Data quality at scale: cleaning messy data, settling conflicts between sources with a clear voting rule, and auditing a live store's images with measurable results.
+
+Data quality at scale: cleaning messy data, settling conflicts between sources with a clear rule, and auditing a live store.
