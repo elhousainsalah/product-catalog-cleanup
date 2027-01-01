@@ -15,18 +15,17 @@ Getting a perfume catalog ready for a new online store: from the shop system's r
 
 | | Real project | This demo |
 |---|---|---|
-| Products in the business | 3K+ | 24 perfumes from 5 fictional brands |
-| Products in the System sheet | 1,280 | 24 |
-| Product rows in the 3 website sheets | 1,614 | 24 |
-| Store products checked for hero and box images | 1,629 | 24 |
-| Products with image problems found | 1,077 | 17 |
-| Image problems fixed so far | 998 | 6 |
-| Products correct from the start | 552 | 7 |
-| Fragrance notes in the approved list | 936 | 18 |
+| Products in the business | 3K+ | 50 perfumes from 10 fictional brands |
+| Products in the System sheet | 1,280 | 50 |
+| Product rows in the 3 website sheets | 1,614 | 50 (17, 17 and 16) |
+| Store products checked for hero and box images | 1,629 | 50 |
+| Products with image problems found | 1,077 | 37 |
+| Image problems fixed so far | 998 | 18 |
+| Products correct from the start | 552 | 13 |
+| Fragrance notes in the approved list | 936 | 30 |
 | Sources in the barcode vote | 4 | 4 |
 
 <sub>Real figures are counts only, from the client's sheets and my CV. No prices, products or names are shared.</sub>
-
 
 ### Project details
 
@@ -42,22 +41,60 @@ Getting a perfume catalog ready for a new online store: from the shop system's r
 
 ## Contents
 
-[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
 
-## The problem it solved
+## The problem
 
-- The shop system's export was messy: names in mixed case, prices typed as text, duplicated item codes.
-- Product data had to be matched across three website sheets and the System sheet, and barcodes did not always agree.
-- Notes, gender and season had to follow one approved list, and many products had missing or broken images.
+A perfume retailer launching its online store had 3K+ products written differently across the shop system and three website sheets, with wrong prices, quantities and conflicting barcodes, and 1,629 store products whose images had never been checked. Nothing could go live until every product was matched, verified and complete.
 
-## Before and after
+## Questions this project answers
 
-| Before | After |
-|---|---|
-| Raw export with text prices and duplicates. | One System sheet with every correction marked and kept. |
-| Website sheets filled in different ways. | Notes, gender and season picked from coloured dropdowns fed by one list. |
-| Barcodes that disagree between sources. | A 3-of-4 vote confirms the barcode or sends it to an external search. |
-| Missing and broken images. | Every image tracked until it is live, with totals that update by themselves. |
+1. Which shop system product is the same as which website product?
+2. Which barcode (GSN) is right when the sources disagree?
+3. Are names, notes, gender and season correct and written the same way everywhere?
+4. Which products are originals, and which are alternatives (dupes) of them?
+5. Does every live product have a correct hero and box image, and how much is left to fix?
+
+## How each question is answered
+
+### 1. Which shop system product is the same as which website product?
+
+One System sheet holds every product with corrected GSN, name and brand beside the original values, and a checkbox for each website sheet it was matched in. Duplicates are flagged, not deleted.
+
+- **Real project:** 1,280 System rows against 1,614 website rows, with about 145 products that had no direct match and went through external search.
+- **This demo:** 50 products against 17, 17 and 16 website rows, and 1 duplicate in the shop export.
+- **Where in the sheet:** `1_Shop_System_Export` · `2_System`
+
+### 2. Which barcode (GSN) is right when the sources disagree?
+
+Each product's barcode is taken from 4 sources. If 3 of 4 agree it is confirmed; if not, it goes to an external search and is checked on trusted barcode sites.
+
+- **Real project:** about 45 barcode conflicts settled this way.
+- **This demo:** 30 products, 19 confirmed by vote and 11 sent to external search.
+- **Where in the sheet:** `7_Barcode_Voting`
+
+### 3. Are names, notes, gender and season correct and written the same way everywhere?
+
+Notes are picked from one approved list with multi-select dropdowns, and gender and season are coloured dropdowns. Every value was confirmed on Fragrantica and other trusted fragrance sources.
+
+- **Real project:** 936 approved notes.
+- **This demo:** 30 notes in 11 families.
+- **Where in the sheet:** `3_Notes_List` · `4_Website1` to `6_Website3`
+
+### 4. Which products are originals, and which are alternatives (dupes) of them?
+
+Each original (OG) is linked to its alternative (DUPE) with the shared notes that explain the match, and the pair flows into the upload sheet.
+
+- **This demo:** 10 OG and DUPE pairs.
+- **Where in the sheet:** `8_Alternatives` · `9_Website_Upload`
+
+### 5. Does every live product have a correct hero and box image, and how much is left to fix?
+
+Every product is checked for a hero image (1254 x 1254) and a box image (544 x 544), once in the store admin and once on the live site as a customer. The statistics update by themselves.
+
+- **Real project:** 1,629 products checked, 552 correct from the start, 1,077 with problems and 998 fixed.
+- **This demo:** 50 checked, 13 OK from the start, 37 with problems, 18 fixed and 19 left (5 hero only, 4 box only, 10 both).
+- **Where in the sheet:** `10_Image_Audit` · `11_Image_Stats`
 
 ## How it works
 
@@ -191,12 +228,6 @@ Totals that update by themselves: products, OK from the start, fixed, OK now, st
 | **9** | Built the website upload sheet in the exact layout the import needs | Google Sheets |
 | **10** | Checked every hero and box image in the store admin and again on the live site as a customer, and tracked each one until it was fixed | Store admin dashboard, Chrome, COUNTIFS |
 
-## Outcome
-
-- One clean System sheet, with every change visible and the original kept.
-- A website upload sheet ready to import, with notes, gender and season from one approved list.
-- Barcode conflicts settled by a clear rule, and image problems counted until they were fixed.
-
 ## Key formulas
 
 ```
@@ -213,7 +244,11 @@ Left: hero only    =COUNTIFS(Image_Audit!C2:C500,"<>OK",Image_Audit!D2:D500,"OK"
 
 ## Try the sample
 
-Download [`sample/product_catalog_sample.xlsx`](sample/product_catalog_sample.xlsx): 11 tabs in the order the work is done, 24 made-up perfumes from five fictional brands.
+Download [`sample/product_catalog_sample.xlsx`](sample/product_catalog_sample.xlsx): 11 tabs in the order the work is done, 50 made-up perfumes from 10 fictional brands.
+
+## Keywords
+
+`product data cleaning` · `catalog management` · `e-commerce data` · `data matching` · `barcode GSN verification` · `data quality` · `product information management` · `image audit` · `Google Sheets` · `Excel`
 
 ## Skill this project added
 
