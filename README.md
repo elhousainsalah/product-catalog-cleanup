@@ -55,7 +55,7 @@ Agreed barcode  =IF(COUNTIF(B2:E2,B2)>=3,B2,IF(COUNTIF(B2:E2,C2)>=3,C2,""))
 
 ## Tools used
 
-Google Sheets, Google Sheets AI functions, Text formulas, COUNTIF / COUNTIFS, Data validation, Fragrantica and trusted fragrance sources, Barcode lookup sites, Store admin dashboard, AI assistant (Claude)
+Google Sheets, Google Sheets AI functions, Text formulas, COUNTIF / COUNTIFS, Data validation, Fragrantica and trusted fragrance sources, Barcode lookup sites, Store admin dashboard
 
 ## Try the sample
 
