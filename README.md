@@ -186,7 +186,7 @@ Totals that update by themselves: products, OK from the start, fixed, OK now, st
 | **4** | Made one approved notes list and fed every notes dropdown from it, so spelling is the same everywhere | Data validation (multi-select chips) |
 | **5** | Filled the website sheets with description, notes, gender and season, then matched each product with the System sheet | Checkboxes, coloured dropdowns |
 | **6** | Settled barcodes with a 3-of-4 vote across sources; the rest went to an external search | COUNTIF, barcode lookup sites |
-| **7** | Completed notes, season and gender from trusted fragrance sources and checked them against the description | Fragrantica and other trusted sources |
+| **7** | Completed notes, season and gender from trusted fragrance sources and checked them against the description | Google Sheets AI function, Fragrantica and other trusted sources |
 | **8** | Linked original products to their alternatives by shared notes | Google Sheets |
 | **9** | Built the website upload sheet in the exact layout the import needs | Google Sheets |
 | **10** | Checked every hero and box image in the store admin and again on the live site as a customer, and tracked each one until it was fixed | Store admin dashboard, Chrome, COUNTIFS |
@@ -209,7 +209,7 @@ Left: hero only    =COUNTIFS(Image_Audit!C2:C500,"<>OK",Image_Audit!D2:D500,"OK"
 
 ## Tools used
 
-`Google Sheets` · `Data validation (coloured and multi-select dropdowns)` · `Checkboxes` · `Text formulas` · `COUNTIF / COUNTIFS` · `Fragrantica and trusted fragrance sources` · `Barcode lookup sites` · `Store admin dashboard`
+`Google Sheets` · `Data validation (coloured and multi-select dropdowns)` · `Checkboxes` · `Text formulas` · `Google Sheets AI function` · `COUNTIF / COUNTIFS` · `Fragrantica and trusted fragrance sources` · `Barcode lookup sites` · `Store admin dashboard`
 
 ## Try the sample
 
