@@ -24,6 +24,19 @@ Getting a perfume catalog ready for a new online store: from the shop system's r
 
 <sub>Real figures are counts only, from the client's sheets and my CV. No prices, products or names are shared.</sub>
 
+
+### Project details
+
+| | |
+|---|---|
+| **Role** | Led the product data work for the new online store: cleaning, matching, verifying and the image audit. The website itself was built by another team |
+| **Client** | A perfume retail business launching its e-commerce website |
+| **Timeline** | November 2026 to January 2027 |
+| **Inputs combined** | The shop system export, three website sheets, the client reference sheets and the live store admin |
+| **Rules** | A written rules book with 11 sections (files, names, brands, barcodes and sizes, prices, descriptions, colours, matching and statistics), written before the work started and followed for every product |
+| **Verification** | Barcodes settled by a 4-source vote, then checked on trusted barcode sites. Names, notes, gender and season confirmed on Fragrantica and other trusted fragrance sources |
+| **Image audit** | Every product checked for a hero image (1254 x 1254) and a box image (544 x 544), once in the store admin and once on the live site as a customer |
+
 ## Contents
 
 [Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
