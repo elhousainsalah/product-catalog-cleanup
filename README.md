@@ -19,7 +19,7 @@ A new online store needed a clean, complete product list. The data came from sev
 - Product details (notes, season, gender) are completed from trusted fragrance sources and checked against the product description.
 
 **3. Image audit**
-- Every product needs two images in order: a **hero image (1254x1254)** and a **box image (544x544)**.
+- Every product needs two images, in order: a **hero image** and a **box image**, each at the store's required size.
 - Each product is checked in the store admin and again on the live site as a customer would see it, and marked **OK, Missing, Broken Link or Wrong Size**.
 - A stats tab shows the totals: OK from the start, fixed, still open, and what is left split by hero only, box only or both.
 
