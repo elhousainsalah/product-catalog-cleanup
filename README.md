@@ -11,6 +11,9 @@ Getting a perfume catalog ready for a new online store: from the shop system's r
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
+> [!TIP]
+> **Live dashboards:** [Sample dashboard](https://elhousainsalah.github.io/p/catalog/) · [Try it yourself](https://elhousainsalah.github.io/p/catalog/try.html) · [Google Sheet](https://docs.google.com/spreadsheets/d/1hPullekIy-rob_9IJnGbzEzIyocTk6cbzMvBIsUz-ro/edit?usp=sharing) · [Make your own copy](https://docs.google.com/spreadsheets/d/1hPullekIy-rob_9IJnGbzEzIyocTk6cbzMvBIsUz-ro/copy)
+
 ### Real project vs this demo
 
 | | Real project | This demo |
@@ -41,7 +44,7 @@ Getting a perfume catalog ready for a new online store: from the shop system's r
 
 ## Contents
 
-[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [All formulas](#all-formulas) · [Try it](#try-it-yourself) · [Data](#data) · [Limits](#limits) · [What I learned](#what-i-learned)
 
 ## The problem
 
@@ -228,29 +231,73 @@ Totals that update by themselves: products, OK from the start, fixed, OK now, st
 | **9** | Built the website upload sheet in the exact layout the import needs | Google Sheets |
 | **10** | Checked every hero and box image in the store admin and again on the live site as a customer, and tracked each one until it was fixed | Store admin dashboard, Chrome, COUNTIFS |
 
-## Key formulas
+## All formulas
 
-```
-Agreed barcode     =IF(COUNTIF(B2:E2,B2)>=3,B2,IF(COUNTIF(B2:E2,C2)>=3,C2,""))
-Vote result        =IF(F2<>"","Confirmed by vote","External search needed")
-OK from the start  =COUNTIFS(Image_Audit!C2:C500,"OK",Image_Audit!D2:D500,"OK")
-Fixed              =COUNTIF(Image_Audit!E2:E500,TRUE)
-Left: hero only    =COUNTIFS(Image_Audit!C2:C500,"<>OK",Image_Audit!D2:D500,"OK",Image_Audit!E2:E500,FALSE)
-```
+Every formula in the sheet, in tab order. The same list is in the sheet's `12_Formulas` tab.
+
+| # | Tab | Column | Header | Formula | What it does |
+|:---:|---|:---:|---|---|---|
+| 1 | 2_System | K | Matched Website1 | `=COUNTIF('4_Website1'!$A:$A,$A2)>0` | Ticks when the SKU is found in website sheet 1. |
+| 2 | 2_System | L | Matched Website2 | `=COUNTIF('5_Website2'!$A:$A,$A2)>0` | Ticks when the SKU is found in website sheet 2. |
+| 3 | 2_System | M | Matched Website3 | `=COUNTIF('6_Website3'!$A:$A,$A2)>0` | Ticks when the SKU is found in website sheet 3. |
+| 4 | 4_Website1, 5_Website2, 6_Website3 | N | Matched with System | `=COUNTIF('2_System'!$A:$A,$A2)>0` | Ticks when the SKU is found in the System sheet. |
+| 5 | 7_Barcode_Voting | F | Agreed GSN (3 of 4) | `=IF(COUNTIF(B2:E2,B2)>=3,B2,IF(COUNTIF(B2:E2,C2)>=3,C2,""))` | Returns the barcode that at least 3 of the 4 sources agree on. |
+| 6 | 7_Barcode_Voting | G | Result | `=IF(F2<>"","Confirmed by vote","External search needed")` | Confirmed by vote, or External search needed when no 3 agree. |
+| 7 | 9_Website_Upload | B | GSN | `=IF(VLOOKUP($A2,'2_System'!$A:$J,8,FALSE)<>"",VLOOKUP($A2,'2_System'!$A:$J,8,FALSE),VLOOKUP($A2,'2_System'!$A:$J,2,FALSE))` | Corrected GSN from the System sheet if there is one, otherwise the original. |
+| 8 | 9_Website_Upload | C | Name | `=IF(VLOOKUP($A2,'2_System'!$A:$J,9,FALSE)<>"",VLOOKUP($A2,'2_System'!$A:$J,9,FALSE),VLOOKUP($A2,'2_System'!$A:$J,3,FALSE))` | Corrected name from the System sheet if there is one, otherwise the original. |
+| 9 | 9_Website_Upload | E | Size | `=VLOOKUP($A2,'2_System'!$A:$J,5,FALSE)` | Brings the size from the System sheet. |
+| 10 | 9_Website_Upload | F | Price | `=VLOOKUP($A2,'2_System'!$A:$J,7,FALSE)` | Brings the selling price from the System sheet. |
+| 11 | 9_Website_Upload | G | Brand | `=IF(VLOOKUP($A2,'2_System'!$A:$J,10,FALSE)<>"",VLOOKUP($A2,'2_System'!$A:$J,10,FALSE),VLOOKUP($A2,'2_System'!$A:$J,4,FALSE))` | Corrected brand from the System sheet if there is one, otherwise the original. |
+| 12 | 10_Image_Audit | B | Product | `=VLOOKUP($A2,'2_System'!$A:$C,3,FALSE)` | Brings the product name from the System sheet. |
+| 13 | 11_Image_Stats | B | Count | `=COUNTA('10_Image_Audit'!A2:A500)` | Total products in the audit. |
+| 14 | 11_Image_Stats | B | Count | `=COUNTIFS('10_Image_Audit'!C2:C500,"OK",'10_Image_Audit'!D2:D500,"OK")` | Products with hero and box both OK from the start. |
+| 15 | 11_Image_Stats | B | Count | `=B2-B3` | Products that had a problem. |
+| 16 | 11_Image_Stats | B | Count | `=COUNTIF('10_Image_Audit'!E2:E500,TRUE)` | Problems fixed (Done ticked). |
+| 17 | 11_Image_Stats | B | Count | `=B3+B5` | OK from the start + fixed. |
+| 18 | 11_Image_Stats | B | Count | `=B4-B5` | Still with a problem. |
+| 19 | 11_Image_Stats | B | Count | `=COUNTIFS('10_Image_Audit'!C2:C500,"<>OK",'10_Image_Audit'!D2:D500,"OK",'10_Image_Audit'!E2:E500,FALSE)` | Remaining: hero only. |
+| 20 | 11_Image_Stats | B | Count | `=COUNTIFS('10_Image_Audit'!C2:C500,"OK",'10_Image_Audit'!D2:D500,"<>OK",'10_Image_Audit'!E2:E500,FALSE)` | Remaining: box only. |
+| 21 | 11_Image_Stats | B | Count | `=COUNTIFS('10_Image_Audit'!C2:C500,"<>OK",'10_Image_Audit'!D2:D500,"<>OK",'10_Image_Audit'!E2:E500,FALSE)` | Remaining: hero and box. |
 
 ## Tools used
 
 `Google Sheets` · `Data validation (coloured and multi-select dropdowns)` · `Checkboxes` · `Text formulas` · `Google Sheets AI function` · `COUNTIF / COUNTIFS` · `Fragrantica and trusted fragrance sources` · `Barcode lookup sites` · `Store admin dashboard`
 
-## Try the sample
+## Try it yourself
 
-Download [`sample/product_catalog_sample.xlsx`](sample/product_catalog_sample.xlsx): 11 tabs in the order the work is done, 50 made-up perfumes from 10 fictional brands.
+| | Link |
+|---|---|
+| Sample dashboard, with filters | [Open](https://elhousainsalah.github.io/p/catalog/) |
+| Try it yourself: change the rules or edit the data and everything recalculates | [Open](https://elhousainsalah.github.io/p/catalog/try.html) |
+| The Google Sheet, view only | [Open](https://docs.google.com/spreadsheets/d/1hPullekIy-rob_9IJnGbzEzIyocTk6cbzMvBIsUz-ro/edit?usp=sharing) |
+| Your own editable copy of the sheet | [Make a copy](https://docs.google.com/spreadsheets/d/1hPullekIy-rob_9IJnGbzEzIyocTk6cbzMvBIsUz-ro/copy) |
+| The sample as an Excel file | [Download](https://github.com/elhousainsalah/product-catalog-cleanup/raw/main/sample/product_catalog_sample.xlsx) |
+
+## Data
+
+All data in this project is **made up for the demo**. No client or employer data is included.
+
+| Tab | What it holds |
+|---|---|
+| `1_Shop_System_Export / 2_System` | 50 products as exported from the shop system, then cleaned |
+| `3_Notes_List` | 30 fragrance notes used in the product data |
+| `4_Website1 / 5_Website2 / 6_Website3` | 50 products found on three outside websites |
+| `7_Barcode_Voting` | 30 products with a barcode chosen by vote across the sources |
+| `8_Alternatives` | 10 alternative products |
+| `9_Website_Upload` | 50 products ready for the website upload |
+| `10_Image_Audit / 11_Image_Stats` | 50 products with an image check and its totals |
+
+## Limits
+
+- When the outside websites disagree on a barcode or a name, a person makes the final call.
+- The image audit records whether each image link exists and opens. Judging that a picture shows the right product is still done by eye.
+- The upload sheet follows one website layout. Another platform needs its columns mapped again.
 
 ## Keywords
 
 `product data cleaning` · `catalog management` · `e-commerce data` · `data matching` · `barcode GSN verification` · `data quality` · `product information management` · `image audit` · `Google Sheets` · `Excel`
 
-## Skill this project added
+## What I learned
 
 Data quality at scale: cleaning messy data, settling conflicts between sources with a clear rule, and auditing a live store.
 
